@@ -125,6 +125,17 @@ node scripts/smoke.mjs   # read-only smoke + full Config readiness scan (~10 min
 Routing is hash-based (`#/`, `#/token/<curve>`, `#/create`) so the static
 GitHub Pages build works without rewrites.
 
+## Deployment
+
+The live site is served by GitHub Pages from the `gh-pages` branch, which
+contains the production build (`npm run build` output plus a `.nojekyll`
+file). To redeploy: run `npm run build` and push the contents of `dist/` to
+`gh-pages`. A GitHub Actions workflow doing the same build was prepared but
+could not be pushed: the `gh` OAuth token available in the build environment
+lacks the `workflow` scope, and GitHub rejects workflow files without it.
+After `gh auth refresh -s workflow`, a standard "build Vite app → deploy
+Pages artifact" workflow on pushes to `main` can replace the branch deploy.
+
 ## License
 
 MIT
